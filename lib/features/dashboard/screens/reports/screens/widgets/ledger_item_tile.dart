@@ -37,7 +37,7 @@ class ULedgerItemTile extends StatelessWidget {
             width: 36,
             height: 36,
             decoration: BoxDecoration(
-              color: isCashIn ? UColors.profitGreen.withOpacity(0.08) : UColors.lossRed.withOpacity(0.08),
+              color: isCashIn ? UColors.profitGreen.withValues(alpha: 0.08) : UColors.lossRed.withValues(alpha: 0.08),
               shape: BoxShape.circle,
             ),
             child: Icon(

@@ -40,7 +40,7 @@ class UPaymentMethodSelector extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 12),
                   decoration: BoxDecoration(
                     color: isSelected
-                        ? UColors.lossRed.withOpacity(0.08)
+                        ? UColors.lossRed.withValues(alpha: 0.08)
                         : (isLight ? Colors.grey.shade50 : UColors.surfaceDark),
                     borderRadius: BorderRadius.circular(8),
                     border: Border.all(

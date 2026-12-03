@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
-import '../../../../../utils/constraints/u_colors.dart';
+import 'package:finalcial_management/utils/constraints/u_colors.dart';
 import '../../../bills/screens/create_invoice_screen.dart';
 import '../../../people/controllers/people_controller.dart';
+import '../../../people/screens/widgets/search_input_field.dart';
 import 'add_new_client_screen.dart';
 
 class QuickHubClientScreen extends StatelessWidget {
@@ -15,58 +16,32 @@ class QuickHubClientScreen extends StatelessWidget {
     final controller = Get.put(PeopleController());
     controller.changeTab('clients');
 
-    // Dummy Real-world Data for Construction Clients
-    final List<Map<String, String>> clientsList = [
-      {
-        'name': 'ABC Construction',
-        'initials': 'AC',
-        'project': 'Sylhet Sand Supply',
-        'due': '৳৪৫,০০০',
-        'date': '২০ মে, ২০২৬',
-      },
-      {
-        'name': 'M/S Satata Traders',
-        'initials': 'ST',
-        'project': 'Stone & Rod',
-        'due': '৳১,২০,০০০',
-        'date': '১৮ মে, ২০২৬',
-      },
-      {
-        'name': 'Ahsan Enterprise',
-        'initials': 'AE',
-        'project': 'Mymensingh Balu',
-        'due': '৳৮,৫০০',
-        'date': '১৫ মে, ২০২৬',
-      },
-    ];
-
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'Client Management Hub',
-          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+        title: Text(
+          'client_hub_title'.tr,
+          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
         ),
+        actions: [
+          IconButton(
+            icon: const Icon(Iconsax.book, color: UColors.profitGreen),
+            tooltip: 'import_from_phonebook'.tr,
+            onPressed: () => controller.importClientFromPhonebook(),
+          ),
+        ],
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            // Premium Search Bar
-            TextField(
+            // Premium Search Bar with Standard Directory Border
+            USearchInputField(
               controller: controller.searchController,
               onChanged: (value) => controller.onSearchChanged(value),
-              decoration: InputDecoration(
-                hintText: 'Search client name or project...',
-                prefixIcon: const Icon(Iconsax.search_normal, size: 18),
-                filled: true,
-                fillColor: isLight ? Colors.grey.shade100 : UColors.surfaceDark,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide.none,
-                ),
-              ),
+              hintText: 'search_hint'.tr,
+              margin: EdgeInsets.zero,
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 16),
 
             // Active Clients List wrapped in Obx for instant real-time sync
             Expanded(
@@ -114,8 +89,7 @@ class QuickHubClientScreen extends StatelessWidget {
                                 ),
                               ),
                               subtitle: Text(
-                                // Fixed: Safely mapping to controller's 'sub' and handling missing 'date'
-                                '${client['sub'] ?? ''} \nLast Update: ${client['date'] ?? 'Just Now'}',
+                                '${client['sub'] ?? ''} \n${'last_update'.tr}: ${client['date'] ?? 'Just Now'}',
                                 style: const TextStyle(
                                   fontSize: 11,
                                   color: Colors.grey,
@@ -125,9 +99,9 @@ class QuickHubClientScreen extends StatelessWidget {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 crossAxisAlignment: CrossAxisAlignment.end,
                                 children: [
-                                  const Text(
-                                    'Total Due',
-                                    style: TextStyle(
+                                  Text(
+                                    'still_due'.tr,
+                                    style: const TextStyle(
                                       fontSize: 10,
                                       color: Colors.grey,
                                     ),
@@ -167,9 +141,9 @@ class QuickHubClientScreen extends StatelessWidget {
                                       size: 16,
                                       color: UColors.profitGreen,
                                     ),
-                                    label: const Text(
-                                      'New Bill',
-                                      style: TextStyle(
+                                    label: Text(
+                                      'new_bill_btn'.tr,
+                                      style: const TextStyle(
                                         fontSize: 12,
                                         color: UColors.profitGreen,
                                         fontWeight: FontWeight.bold,
@@ -198,9 +172,9 @@ class QuickHubClientScreen extends StatelessWidget {
                                       size: 16,
                                       color: Colors.white,
                                     ),
-                                    label: const Text(
-                                      'Receive Taka',
-                                      style: TextStyle(
+                                    label: Text(
+                                      'receive_taka'.tr,
+                                      style: const TextStyle(
                                         fontSize: 12,
                                         color: Colors.white,
                                         fontWeight: FontWeight.bold,
@@ -225,9 +199,9 @@ class QuickHubClientScreen extends StatelessWidget {
         backgroundColor: UColors.profitGreen,
         onPressed: () => Get.to(() => const AddNewClientScreen()),
         icon: const Icon(Iconsax.user_add, color: Colors.white),
-        label: const Text(
-          'Add New Client',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+        label: Text(
+          'add_new_client'.tr,
+          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
         ),
       ),
     );

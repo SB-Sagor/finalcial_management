@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import '../../../../../utils/constraints/u_colors.dart';
 
@@ -32,7 +31,7 @@ class UDashboardModals {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: Colors.grey.withOpacity(0.3),
+                  color: Colors.grey.withValues(alpha: 0.3),
                   borderRadius: BorderRadius.circular(10),
                 ),
               ),
@@ -52,11 +51,22 @@ class UDashboardModals {
             TextField(
               decoration: InputDecoration(
                 hintText: hintText,
-                prefixIcon: const Icon(Iconsax.search_normal, size: 18),
+                prefixIcon: const Icon(Iconsax.search_normal_1, size: 18, color: UColors.textSecondaryDark),
                 filled: true,
                 fillColor: isLight ? Colors.grey.shade100 : UColors.surfaceDark,
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: BorderSide.none),
-                contentPadding: const EdgeInsets.symmetric(vertical: 10),
+                contentPadding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide: BorderSide(color: isLight ? Colors.grey.shade400 : UColors.borderDark, width: 1),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide: BorderSide(color: isLight ? Colors.grey.shade400 : UColors.borderDark, width: 1),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide: const BorderSide(color: UColors.profitGreen, width: 1.2),
+                ),
               ),
             ),
             const SizedBox(height: 16),
@@ -71,7 +81,7 @@ class UDashboardModals {
                 return ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: CircleAvatar(
-                    backgroundColor: UColors.profitGreen.withOpacity(0.1),
+                    backgroundColor: UColors.profitGreen.withValues(alpha: 0.1),
                     child: Text(item['initials'] ?? '', style: const TextStyle(color: UColors.profitGreen, fontSize: 12, fontWeight: FontWeight.bold)),
                   ),
                   title: Text(item['name'] ?? '', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),

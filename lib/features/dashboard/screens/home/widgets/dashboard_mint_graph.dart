@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../../../utils/constraints/u_colors.dart';
+import 'package:get/get.dart';
 
 class UDashboardMintGraph extends StatefulWidget {
   const UDashboardMintGraph({super.key});
@@ -9,20 +9,19 @@ class UDashboardMintGraph extends StatefulWidget {
 }
 
 class _UDashboardMintGraphState extends State<UDashboardMintGraph> {
-  String selectedTimeframe = 'দৈনিক';
+  String selectedTimeframe = 'daily';
 
   @override
   Widget build(BuildContext context) {
     final isLight = Theme.of(context).brightness == Brightness.light;
-    final theme = Theme.of(context);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 16),
-        const Text(
-          'বিক্রয় বিশ্লেষণ',
-          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+        Text(
+          'sales_analytics'.tr,
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 12),
 
@@ -30,12 +29,17 @@ class _UDashboardMintGraphState extends State<UDashboardMintGraph> {
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(
-            children: ['দৈনিক', 'সাপ্তাহিক', 'মাসিক', 'বার্ষিক'].map((
-              timeframe,
-            ) {
-              bool isSelected = selectedTimeframe == timeframe;
+            children: [
+              {'key': 'daily', 'label': 'daily'.tr},
+              {'key': 'weekly', 'label': 'weekly'.tr},
+              {'key': 'monthly', 'label': 'monthly'.tr},
+              {'key': 'yearly', 'label': 'yearly'.tr},
+            ].map((item) {
+              final timeframeKey = item['key']!;
+              final label = item['label']!;
+              bool isSelected = selectedTimeframe == timeframeKey;
               return GestureDetector(
-                onTap: () => setState(() => selectedTimeframe = timeframe),
+                onTap: () => setState(() => selectedTimeframe = timeframeKey),
                 child: Container(
                   margin: const EdgeInsets.only(right: 8),
                   padding: const EdgeInsets.symmetric(
@@ -58,7 +62,7 @@ class _UDashboardMintGraphState extends State<UDashboardMintGraph> {
                     ),
                   ),
                   child: Text(
-                    timeframe,
+                    label,
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.bold,
@@ -80,25 +84,25 @@ class _UDashboardMintGraphState extends State<UDashboardMintGraph> {
           child: Row(
             children: [
               _buildMetricCard(
-                'বিক্রয়',
+                'analytics_sales'.tr,
                 '৳৮.৪ লক্ষ',
                 const Color(0xFF00E676),
                 isLight,
               ),
               _buildMetricCard(
-                'লাভ',
+                'analytics_profit'.tr,
                 '৳২.৩ লক্ষ',
                 const Color(0xFF29B6F6),
                 isLight,
               ),
               _buildMetricCard(
-                'বকেয়া',
+                'analytics_due'.tr,
                 '৳১.৭ লক্ষ',
                 const Color(0xFFFFA726),
                 isLight,
               ),
               _buildMetricCard(
-                'লস',
+                'analytics_loss'.tr,
                 '৳৩২ হাজার',
                 const Color(0xFFEF5350),
                 isLight,
@@ -109,9 +113,9 @@ class _UDashboardMintGraphState extends State<UDashboardMintGraph> {
         const SizedBox(height: 24),
 
         // --- 3. Product Breakdown Bars ---
-        const Text(
-          'মাসিক বিক্রয় — পণ্য অনুযায়ী',
-          style: TextStyle(
+        Text(
+          'sales_by_product'.tr,
+          style: const TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.bold,
             color: Colors.grey,
@@ -119,28 +123,28 @@ class _UDashboardMintGraphState extends State<UDashboardMintGraph> {
         ),
         const SizedBox(height: 12),
         _buildProductProgressBar(
-          'বালু',
+          'sand'.tr,
           0.85,
           '৳৩.২ল',
           const Color(0xFF4285F4),
           isLight,
         ),
         _buildProductProgressBar(
-          'পাথর',
+          'stone'.tr,
           0.70,
           '৳২.৬ল',
           const Color(0xFF2ECC71),
           isLight,
         ),
         _buildProductProgressBar(
-          'ইট',
+          'brick'.tr,
           0.55,
           '৳১.৮ল',
           const Color(0xFFA855F7),
           isLight,
         ),
         _buildProductProgressBar(
-          'রড',
+          'rod'.tr,
           0.25,
           '৳৮২হা',
           const Color(0xFFF1A83A),
@@ -149,9 +153,9 @@ class _UDashboardMintGraphState extends State<UDashboardMintGraph> {
         const SizedBox(height: 24),
 
         // --- 4. Monthly Trend Segment ---
-        const Text(
-          'মাসওয়ারি ট্রেন্ড',
-          style: TextStyle(
+        Text(
+          'monthly_trend'.tr,
+          style: const TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.bold,
             color: Colors.grey,
@@ -195,9 +199,9 @@ class _UDashboardMintGraphState extends State<UDashboardMintGraph> {
                 }).toList(),
               ),
               const SizedBox(height: 16),
-              const Text(
-                'মে মাসে সর্বোচ্চ বিক্রয় ৳৮.৪ লক্ষ',
-                style: TextStyle(
+              Text(
+                'may_highest_sales'.tr,
+                style: const TextStyle(
                   fontSize: 12,
                   color: Colors.grey,
                   fontWeight: FontWeight.w500,

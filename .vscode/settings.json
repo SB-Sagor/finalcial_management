@@ -1,3 +1,5 @@
 {
-  "cmake.sourceDirectory": "C:/Users/sagor/StudioProjects/finalcial_management/linux"
+  "cmake.sourceDirectory": "C:/Users/sagor/StudioProjects/finalcial_management/linux",
+  "dart.flutterSdkPath": ".fvm/versions/3.38.4",
+  "files.hotExit": "off"
 }

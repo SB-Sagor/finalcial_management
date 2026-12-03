@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
-import '../../../../../utils/constraints/u_colors.dart';
+import 'package:finalcial_management/utils/constraints/u_colors.dart';
+import 'package:finalcial_management/utils/helpers/contact_helper.dart';
 import '../../../people/controllers/people_controller.dart';
 
 class AddNewEmployeeScreen extends StatefulWidget {
@@ -33,9 +34,9 @@ class _AddNewEmployeeScreenState extends State<AddNewEmployeeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'Add New Staff / Driver',
-          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+        title: Text(
+          'add_new_staff'.tr,
+          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
         ),
       ),
       body: SingleChildScrollView(
@@ -50,14 +51,14 @@ class _AddNewEmployeeScreenState extends State<AddNewEmployeeScreen> {
               TextFormField(
                 controller: _nameController,
                 decoration: InputDecoration(
-                  labelText: 'Staff Name',
+                  labelText: 'staff_name'.tr,
                   prefixIcon: const Icon(Iconsax.user, size: 20),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
                 validator: (value) =>
-                    value!.isEmpty ? 'Please enter staff name' : null,
+                    value!.isEmpty ? 'staff_name'.tr : null,
               ),
               const SizedBox(height: 16),
 
@@ -65,35 +66,50 @@ class _AddNewEmployeeScreenState extends State<AddNewEmployeeScreen> {
                 controller: _phoneController,
                 keyboardType: TextInputType.phone,
                 decoration: InputDecoration(
-                  labelText: 'Phone Number',
+                  labelText: 'phone'.tr,
                   prefixIcon: const Icon(Iconsax.call, size: 20),
+                  suffixIcon: IconButton(
+                    icon: const Icon(Iconsax.book, color: UColors.purple),
+                    tooltip: 'import_from_phonebook'.tr,
+                    onPressed: () async {
+                      final result = await ContactHelper.pickContact();
+                      if (result != null) {
+                        if (_nameController.text.trim().isEmpty && result.name.isNotEmpty) {
+                          _nameController.text = result.name;
+                        }
+                        if (result.phone.isNotEmpty) {
+                          _phoneController.text = result.phone;
+                        }
+                      }
+                    },
+                  ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
                 validator: (value) =>
-                    value!.isEmpty ? 'Please enter phone number' : null,
+                    value!.isEmpty ? 'phone'.tr : null,
               ),
               const SizedBox(height: 16),
 
               TextFormField(
                 controller: _roleController,
                 decoration: InputDecoration(
-                  labelText: 'Role (e.g., Driver, Site Manager, Helper)',
+                  labelText: 'staff_role'.tr,
                   prefixIcon: const Icon(Iconsax.briefcase, size: 20),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
                 validator: (value) =>
-                    value!.isEmpty ? 'Please enter job role' : null,
+                    value!.isEmpty ? 'staff_role'.tr : null,
               ),
               const SizedBox(height: 16),
 
               TextFormField(
                 controller: _truckNumberController,
                 decoration: InputDecoration(
-                  labelText: 'Assigned Truck Number (Optional)',
+                  labelText: 'assigned_truck'.tr,
                   prefixIcon: const Icon(Iconsax.truck_fast, size: 20),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -107,7 +123,7 @@ class _AddNewEmployeeScreenState extends State<AddNewEmployeeScreen> {
                 controller: _advanceController,
                 keyboardType: TextInputType.number,
                 decoration: InputDecoration(
-                  labelText: 'Initial Advance Given (Optional)',
+                  labelText: 'advance_salary'.tr,
                   prefixIcon: const Icon(Iconsax.money_3, size: 20),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -147,9 +163,9 @@ class _AddNewEmployeeScreenState extends State<AddNewEmployeeScreen> {
                     }
                   },
                   icon: const Icon(Iconsax.user_add, color: Colors.white),
-                  label: const Text(
-                    'Save Staff Info',
-                    style: TextStyle(
+                  label: Text(
+                    'save_staff_btn'.tr,
+                    style: const TextStyle(
                       color: Colors.white,
                       fontSize: 16,
                       fontWeight: FontWeight.bold,

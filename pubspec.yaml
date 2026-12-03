@@ -1,5 +1,5 @@
 name: finalcial_management
-description: "A new Flutter project."
+description: "BusinessBro - Accounting & ERP for Supply and Logistics Businesses."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -44,6 +44,10 @@ dependencies:
   printing: ^5.14.3
   bangla_pdf_fixer: ^2.0.0
   bangla_pdf: ^1.0.6
+  flutter_contacts: ^1.1.9+2
+  url_launcher: ^6.3.1
+  sqflite: ^2.4.1
+  path: ^1.9.0
 
 dev_dependencies:
   flutter_test:

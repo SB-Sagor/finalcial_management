@@ -7,6 +7,7 @@ class UInvoiceTextField extends StatelessWidget {
     required this.hint,
     required this.controller,
     required this.prefixIcon,
+    this.suffixIcon,
     this.keyboardType,
     this.readOnly = false,
     this.onChanged,
@@ -19,6 +20,7 @@ class UInvoiceTextField extends StatelessWidget {
   final String hint;
   final TextEditingController controller;
   final IconData prefixIcon;
+  final Widget? suffixIcon;
   final TextInputType? keyboardType;
   final bool readOnly;
   final ValueChanged<String>? onChanged;
@@ -39,6 +41,7 @@ class UInvoiceTextField extends StatelessWidget {
         labelText: label,
         hintText: hint,
         prefixIcon: Icon(prefixIcon, size: 20),
+        suffixIcon: suffixIcon,
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
       ),
     );

@@ -9,7 +9,7 @@ class USizes {
 
   // --- Card Styling ---
   static const double cardRadius = 14.0;
-  static const double indicatorThickness = 0.03; // ৩% শার্প ইন্ডিকেটর
+  static const double indicatorThickness = 0.03; // 3% accent indicator thickness
 
   // --- Spacing ---
   static const double spaceBetweenItems = 6.0;

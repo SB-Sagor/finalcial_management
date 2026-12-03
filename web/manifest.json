@@ -1,6 +1,6 @@
 {
-    "name": "finalcial_management",
-    "short_name": "finalcial_management",
+    "name": "BusinessBro",
+    "short_name": "BusinessBro",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

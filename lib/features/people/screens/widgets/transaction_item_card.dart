@@ -77,7 +77,7 @@ class UTransactionItemCard extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                     decoration: BoxDecoration(
-                      color: isPaid ? UColors.profitGreen.withOpacity(0.1) : UColors.accentGold.withOpacity(0.1),
+                      color: isPaid ? UColors.profitGreen.withValues(alpha: 0.1) : UColors.accentGold.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(

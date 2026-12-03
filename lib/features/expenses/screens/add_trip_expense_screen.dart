@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import '../../../utils/constraints/u_colors.dart';
-import '../../bills/screens/widgets/invoice_text_field.dart'; // আগের মডিউলের টেক্সটফিল্ড উইজেট রিইউজ করা হয়েছে
+import '../../bills/screens/widgets/invoice_text_field.dart'; // Reused textfield widget from invoice module
 import '../controllers/trip_expense_controller.dart';
 import 'widgets/payment_method_selector.dart';
 
@@ -17,7 +17,7 @@ class AddTripExpenseScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('new_trip_btn'.tr),
+        title: Text('add_trip_expense_title'.tr),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 18),
           onPressed: () => Get.back(),
@@ -35,23 +35,23 @@ class AddTripExpenseScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     UInvoiceTextField(
-                      label: 'গাড়ির নাম্বার (Vehicle No.)',
-                      hint: 'যেমন: ঢাকা মেট্রো-ট ১১-১২৩৪',
+                      label: 'truck_number_label'.tr,
+                      hint: 'truck_number_hint'.tr,
                       controller: controller.vehicleNumberController,
                       prefixIcon: Iconsax.truck,
                     ),
                     const SizedBox(height: 16),
 
                     UInvoiceTextField(
-                      label: 'ড্রাইভারের নাম',
-                      hint: 'যেমন: রহিম মিয়া',
+                      label: 'driver_name_label'.tr,
+                      hint: 'driver_name_hint'.tr,
                       controller: controller.driverNameController,
                       prefixIcon: Iconsax.user,
                     ),
                     const SizedBox(height: 16),
 
                     UInvoiceTextField(
-                      label: 'জ্বালানি/তেল খরচ',
+                      label: 'fuel_cost_label'.tr,
                       hint: '৳ ০.০০',
                       controller: controller.fuelExpenseController,
                       keyboardType: TextInputType.number,
@@ -63,7 +63,7 @@ class AddTripExpenseScreen extends StatelessWidget {
                       children: [
                         Expanded(
                           child: UInvoiceTextField(
-                            label: 'টোল খরচ',
+                            label: 'toll_cost_label'.tr,
                             hint: '৳ ০.০০',
                             controller: controller.tollExpenseController,
                             keyboardType: TextInputType.number,
@@ -73,7 +73,7 @@ class AddTripExpenseScreen extends StatelessWidget {
                         const SizedBox(width: 12),
                         Expanded(
                           child: UInvoiceTextField(
-                            label: 'অন্যান্য খরচ',
+                            label: 'other_cost_label'.tr,
                             hint: '৳ ০.০০',
                             controller: controller.otherExpenseController,
                             keyboardType: TextInputType.number,
@@ -107,7 +107,7 @@ class AddTripExpenseScreen extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text('মোট খরচ (Total Expense):', style: TextStyle(color: UColors.textSecondaryDark, fontSize: 14)),
+                        Text('${'total_expense'.tr}:', style: const TextStyle(color: UColors.textSecondaryDark, fontSize: 14)),
                         Obx(() => Text('৳ ${controller.totalTripExpense.value.toStringAsFixed(2)}',
                             style: const TextStyle(color: UColors.lossRed, fontSize: 16, fontWeight: FontWeight.bold))),
                       ],
@@ -118,22 +118,25 @@ class AddTripExpenseScreen extends StatelessWidget {
                       width: double.infinity,
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: UColors.lossRed, // খরচের জন্য ব্র্যান্ড রেড থিম
+                          backgroundColor: UColors.lossRed, // Brand red theme for expenses
                           elevation: 0,
                           padding: const EdgeInsets.symmetric(vertical: 14),
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                         ),
-                        onPressed: () {
-                          Get.back();
-                          Get.snackbar(
-                            'রেকর্ড করা হয়েছে',
-                            'ট্রিপের খরচ সফলভাবে হিসাব খাতায় যুক্ত হয়েছে',
-                            snackPosition: SnackPosition.BOTTOM,
-                            backgroundColor: UColors.lossRed,
-                            colorText: Colors.white,
-                          );
+                        onPressed: () async {
+                          final success = await controller.saveExpense();
+                          if (success) {
+                            Get.back();
+                            Get.snackbar(
+                              'success'.tr,
+                              'save_expense_btn'.tr,
+                              snackPosition: SnackPosition.BOTTOM,
+                              backgroundColor: UColors.profitGreen,
+                              colorText: Colors.white,
+                            );
+                          }
                         },
-                        child: const Text('খরচ নিশ্চিত করুন', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 15)),
+                        child: Text('save_expense_btn'.tr, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 15)),
                       ),
                     ),
                   ],

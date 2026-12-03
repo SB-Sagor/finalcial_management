@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
-import '../../../../../utils/constraints/u_colors.dart';
-import '../../../../../utils/constraints/u_sizes.dart';
+import 'package:finalcial_management/utils/constraints/u_colors.dart';
 import '../../../bills/screens/create_invoice_screen.dart';
 import '../../../expenses/screens/add_trip_expense_screen.dart';
 import '../../../settings/screens/settings_screen.dart';
@@ -10,17 +9,19 @@ import '../../../settings/screens/sync_backup_screen.dart';
 import 'business_reports_screen.dart';
 import 'dues_ledger_screen.dart';
 import 'widgets/dashboard_balance_container.dart';
+import 'widgets/dashboard_accounts_card.dart';
 import 'widgets/dashboard_mint_graph.dart';
 import 'widgets/quick_action_card.dart';
 import 'quick_hub_client_screen.dart';
 import 'quick_hub_employee_screen.dart';
+import 'package:finalcial_management/features/dashboard/screens/reports/controllers/ledger_controller.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final isLight = Theme.of(context).brightness == Brightness.light;
+    final LedgerController ledgerController = Get.put(LedgerController());
 
     return Scaffold(
       appBar: AppBar(
@@ -45,9 +46,21 @@ class HomeScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Top Balance Car
+            // Unified Cash Flow Card: Cash In & Total Expense in One Container
+            Obx(
+              () => UDashboardBalancedContainer(
+                cashInTitle: 'live_cash_in'.tr,
+                cashInAmount: '৳${ledgerController.totalCashIn.value.toStringAsFixed(0)}',
+                cashOutTitle: 'live_cash_out'.tr,
+                cashOutAmount: '৳${ledgerController.totalCashOut.value.toStringAsFixed(0)}',
+                subtitle: 'current_month_live'.tr,
+              ),
+            ),
 
-            const SizedBox(height: 20),
+            // Multi-Account Balance Breakdown & Fund Transfer
+            const UDashboardAccountsCard(),
+
+            const SizedBox(height: 10),
 
             // --- Premium Fixed Grid Layout ---
             GridView.count(
@@ -59,19 +72,19 @@ class HomeScreen extends StatelessWidget {
               crossAxisSpacing: 4,
               children: [
                 UQuickActionCard(
-                  title: 'Create Bill',
+                  title: 'quick_create_bill'.tr,
                   icon: Iconsax.receipt_2,
                   iconColor: UColors.profitGreen,
                   onTap: () => Get.to(() => const CreateInvoiceScreen()),
                 ),
                 UQuickActionCard(
-                  title: 'Add Expense',
+                  title: 'quick_add_expense'.tr,
                   icon: Iconsax.card_send,
                   iconColor: UColors.lossRed,
                   onTap: () => Get.to(() => const AddTripExpenseScreen()),
                 ),
                 UQuickActionCard(
-                  title: 'Clients',
+                  title: 'quick_clients'.tr,
                   icon: Iconsax.user_square,
                   iconColor: UColors.accentBlue,
                   onTap: () => Get.to(
@@ -79,7 +92,7 @@ class HomeScreen extends StatelessWidget {
                   ), // Redirects to Client Hub Screen
                 ),
                 UQuickActionCard(
-                  title: 'Employees',
+                  title: 'quick_employees'.tr,
                   icon: Iconsax.people,
                   iconColor: UColors.purple,
                   onTap: () => Get.to(
@@ -87,13 +100,13 @@ class HomeScreen extends StatelessWidget {
                   ), // Redirects to Employee Hub Screen
                 ),
                 UQuickActionCard(
-                  title: 'Due',
+                  title: 'quick_due'.tr,
                   icon: Iconsax.document_filter,
                   iconColor: UColors.accentGold,
                   onTap: () => Get.to(() => const DuesLedgerScreen()),
                 ),
                 UQuickActionCard(
-                  title: 'Reports',
+                  title: 'quick_reports'.tr,
                   icon: Iconsax.document_text,
                   iconColor: UColors.accentBlue,
                   onTap: () => Get.to(() => const BusinessReportsScreen()),

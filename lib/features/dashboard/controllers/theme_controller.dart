@@ -6,7 +6,7 @@ class ThemeController extends GetxController {
   static ThemeController get instance => Get.find<ThemeController>();
 
   final RxBool isDarkMode = false.obs;
-  final RxString currentLanguage = 'en'.obs;
+  final RxString currentLanguage = 'mix'.obs;
 
   @override
   void onInit() {

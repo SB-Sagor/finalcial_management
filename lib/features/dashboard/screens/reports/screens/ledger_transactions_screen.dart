@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../../../utils/constraints/u_colors.dart';
-import '../controllers/ledger_controller.dart';
+import 'package:finalcial_management/data/models/transaction_model.dart';
+import 'package:finalcial_management/utils/constraints/u_colors.dart';
+import 'package:finalcial_management/features/dashboard/screens/reports/controllers/ledger_controller.dart';
 import 'widgets/ledger_item_tile.dart';
 
 class LedgerTransactionsScreen extends StatelessWidget {
@@ -9,12 +10,12 @@ class LedgerTransactionsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(LedgerController());
+    final LedgerController controller = Get.put(LedgerController());
     final isLight = Theme.of(context).brightness == Brightness.light;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('লেনদেন লেজার (Statement)'),
+        title: Text('ledger_title'.tr),
         elevation: 0,
         centerTitle: false,
       ),
@@ -36,9 +37,9 @@ class LedgerTransactionsScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
-                        'মোট জমা (Cash In)',
-                        style: TextStyle(
+                      Text(
+                        'cash_in'.tr,
+                        style: const TextStyle(
                           fontSize: 12,
                           color: UColors.textSecondaryDark,
                         ),
@@ -68,9 +69,9 @@ class LedgerTransactionsScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
-                        'মোট খরচ (Cash Out)',
-                        style: TextStyle(
+                      Text(
+                        'cash_out'.tr,
+                        style: const TextStyle(
                           fontSize: 12,
                           color: UColors.textSecondaryDark,
                         ),
@@ -96,10 +97,10 @@ class LedgerTransactionsScreen extends StatelessWidget {
           Expanded(
             child: Obx(() {
               if (controller.allTransactions.isEmpty) {
-                return const Center(
+                return Center(
                   child: Text(
-                    'কোনো লেনদেন রেকর্ড পাওয়া যায়নি।',
-                    style: TextStyle(color: UColors.textSecondaryDark),
+                    'no_data'.tr,
+                    style: const TextStyle(color: UColors.textSecondaryDark),
                   ),
                 );
               }
@@ -108,12 +109,12 @@ class LedgerTransactionsScreen extends StatelessWidget {
                 itemBuilder: (context, index) {
                   final tx = controller.allTransactions[index];
                   return ULedgerItemTile(
-                    title: tx['title'],
-                    category: tx['category'],
-                    amount: tx['amount'],
-                    method: tx['method'],
-                    date: tx['date'],
-                    isCashIn: tx['type'] == 'cash_in',
+                    title: tx.title,
+                    category: tx.category,
+                    amount: tx.amount,
+                    method: tx.paymentMethod,
+                    date: '${tx.date.day} ${_monthName(tx.date.month)} ${tx.date.year}',
+                    isCashIn: tx.type == TransactionType.cashIn,
                   );
                 },
               );
@@ -122,5 +123,10 @@ class LedgerTransactionsScreen extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  String _monthName(int month) {
+    const months = ['জানু', 'ফেব্রু', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টে', 'অক্টো', 'নভে', 'ডিসে'];
+    return (month >= 1 && month <= 12) ? months[month - 1] : '';
   }
 }
